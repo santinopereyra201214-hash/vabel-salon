@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salón de eventos</title>
+<meta name="theme-color" content="#111">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* ====== SOLO EDITAR ESTO PARA CADA SALÓN ====== */
+const S = {
+  nombre: "VaBel",
+  lema: "Tu mejor lugar para celebrar",
+  zona: "Jáchal, San Juan",
+  whatsapp: "5492645047128",
+  instagram: "vabel.ok",
+  acento: "#d4af37",
+  portada: "img/portada.jpg",
+  fotos: ["img/1.jpg","img/2.jpg","img/3.jpg","img/4.jpg","img/5.jpg"],
+  datos: ["Pileta y quincho", "Parrillero y espacio verde", "Mobiliario súper moderno", "Vajilla de calidad"],
+  eventos: ["XV años", "Casamientos", "Cumpleaños", "Fiestas de fin de año", "Egresados", "Bautismos"],
+  incluye: ["Salón con todas las comodidades", "Mobiliario súper moderno", "Vajilla de calidad", "Pileta para el verano", "Quincho y parrillero", "Espacio verde"],
+  direccion: "Jáchal, San Juan · Tel. 264 504-7128 / 264 672-8631",
+  maps: "https://www.google.com/maps/search/Salon+de+eventos+VaBel+Jachal+San+Juan"
+};
+/* ============================================== */
+</script>
+<style>
+:root{--a:#d4af37;--bg:#0f0f10;--card:#18181a;--line:#2a2a2d;--ink:#f7f5f0;--mut:#a9a6a0;--wa:#22a652}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:88px}
+img{display:block;max-width:100%}
+.demo{background:var(--a);color:#111;text-align:center;font:600 12px Inter;padding:6px}
+.hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;background:#222 center/cover no-repeat}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(0,0,0,.85))}
+.hero .in{position:relative;z-index:1;padding:28px 20px;max-width:760px;margin:0 auto;width:100%}
+.hero small{letter-spacing:.3em;text-transform:uppercase;color:var(--a);font-size:12px}
+h1{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,12vw,76px);line-height:1;margin:8px 0}
+.hero p{color:#ddd;font-size:17px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px}
+h2{font-family:"Cormorant Garamond",serif;font-size:32px;color:var(--a);margin:38px 0 14px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal img{aspect-ratio:1;object-fit:cover;border-radius:12px;background:#222;width:100%}
+.gal img:first-child{grid-column:span 2;aspect-ratio:16/10}
+.list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.list div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:15px}
+.list div:before{content:"✓ ";color:var(--a);font-weight:700}
+form{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 6px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#0006;color:var(--ink);font:inherit}
+.btn{display:block;width:100%;text-align:center;margin-top:16px;padding:15px;border-radius:999px;border:0;background:var(--wa);color:#fff;font:700 16px Inter;cursor:pointer;text-decoration:none}
+.map{color:var(--mut);line-height:1.6}.map a{color:var(--a)}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:34px 0}footer a{color:var(--a)}
+.fab{position:fixed;left:16px;right:16px;bottom:14px;max-width:728px;margin:0 auto}
+</style>
+</head>
+<body>
+<div class="demo">Muestra hecha para VaBel por Nube y Corte · sin compromiso</div>
+<header class="hero" id="hero"><div class="in"><small id="zona"></small><h1 id="nom"></h1><p id="lema"></p></div></header>
+<main class="wrap">
+  <div class="chips" id="datos"></div>
+  <h2>El salón</h2><div class="gal" id="gal"></div>
+  <h2>Ideal para</h2><div class="list" id="ev"></div>
+  <h2>Qué incluye</h2><div class="list" id="inc"></div>
+  <h2>Pedí tu presupuesto</h2>
+  <form onsubmit="return pres(event)">
+    <label>Tu nombre</label><input id="fn" required>
+    <label>Tipo de evento</label><select id="ft"></select>
+    <label>Fecha aproximada</label><input id="ff" type="date">
+    <label>Cantidad de invitados</label><input id="fi" type="number" min="1" placeholder="Ej: 120">
+    <button class="btn">Pedir presupuesto por WhatsApp</button>
+  </form>
+  <h2>Dónde estamos</h2><p class="map"><span id="dir"></span><br><a id="maps" target="_blank">📍 Ver en Google Maps</a> · <a id="ig" target="_blank">Instagram</a></p>
+  <footer>Web hecha por <a href="https://santinopereyra201214-hash.github.io/nubeycorte/">Nube y Corte</a></footer>
+</main>
+<a class="btn fab" id="wa" target="_blank">💬 Consultar fechas libres</a>
+<script>
+document.documentElement.style.setProperty('--a',S.acento);document.title=S.nombre+' · Salón de eventos';
+const $=id=>document.getElementById(id);
+$('hero').style.backgroundImage=`url(${S.portada})`;$('nom').textContent=S.nombre;$('lema').textContent=S.lema;$('zona').textContent='Salón de eventos · '+S.zona;
+$('datos').innerHTML=S.datos.map(d=>`<span>${d}</span>`).join('');
+$('gal').innerHTML=S.fotos.map(f=>`<img src="${f}" loading="lazy" alt="">`).join('');
+$('ev').innerHTML=S.eventos.map(d=>`<div>${d}</div>`).join('');$('inc').innerHTML=S.incluye.map(d=>`<div>${d}</div>`).join('');
+$('ft').innerHTML=S.eventos.map(d=>`<option>${d}</option>`).join('');
+$('dir').textContent=S.direccion;$('maps').href=S.maps;$('ig').href='https://instagram.com/'+S.instagram;
+$('wa').href=`https://wa.me/${S.whatsapp}?text=`+encodeURIComponent(`Hola! Quiero consultar fechas libres en ${S.nombre}.`);
+function pres(e){e.preventDefault();const f=$('ff').value?new Date($('ff').value+'T12:00').toLocaleDateString('es-AR'):'a definir';
+ const t=`Hola! Soy ${$('fn').value}. Quiero presupuesto para ${$('ft').value} en ${S.nombre}. Fecha: ${f}. Invitados: ${$('fi').value||'a definir'}.`;
+ window.open(`https://wa.me/${S.whatsapp}?text=`+encodeURIComponent(t),'_blank');return false}
+</script>
+</body>
+</html>
